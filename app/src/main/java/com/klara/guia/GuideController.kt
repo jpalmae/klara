@@ -172,6 +172,8 @@ class GuideController(context: Context) {
     fun start() {
         _state.update { it.copy(engineLabel = currentEngineLabel()) }
         connectSaved()
+        // First run with no saved glasses: start scanning right away so the device shows up.
+        if (prefs.lastDeviceName.isBlank()) startScan()
         if (prefs.engine == "local") preloadLocalModel()
         if (prefs.voiceCommands) main.post { voiceCommands.start() }
         // Restore the continuous-mode choice from last time.
