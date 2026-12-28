@@ -118,22 +118,79 @@
   .hero .lead { font-size: 1.22rem; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
   .hero .fine { color: var(--muted); font-size: .9rem; }
-  .phone {
-    justify-self: center; width: min(330px, 86vw);
-    border-radius: 34px; padding: 10px;
-    background: linear-gradient(160deg, #24324d, #0b1220);
-    border: 1px solid rgba(148,163,184,.28);
-    box-shadow: 0 40px 80px rgba(2,6,23,.65), 0 0 0 1px rgba(34,211,238,.06);
-    transform: rotate(1.2deg);
+
+  /* hero stage: landing-style composition (no raw screenshot) */
+  .stage { position: relative; justify-self: center; width: 100%; max-width: 470px; padding: 60px 8px 64px; }
+  .stage .ring {
+    position: absolute; inset: 6% 4%; border-radius: 50%;
+    background: conic-gradient(from 200deg, rgba(34,211,238,0), rgba(34,211,238,.55), rgba(29,78,216,.65), rgba(13,148,136,.45), rgba(34,211,238,0));
+    filter: blur(46px); opacity: .5; z-index: 0;
   }
-  .phone img { border-radius: 26px; }
-  .hero-art { position: relative; }
-  .hero-art .float-icon {
-    position: absolute; width: 82px; height: 82px; border-radius: 22px;
-    box-shadow: 0 18px 40px rgba(2,6,23,.6); border: 1px solid rgba(148,163,184,.25);
-    left: -14px; bottom: 28px;
+  .stage .halo {
+    position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid rgba(34,211,238,.22); z-index: 0; left: 13%; top: 10%;
   }
-  @media (max-width: 940px) { .hero-art .float-icon { left: 4px; bottom: 10px; width: 64px; height: 64px; } }
+  .stage .halo::after {
+    content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed rgba(148,163,184,.22);
+  }
+  .voice-card {
+    position: relative; z-index: 2; margin: 0;
+    background: linear-gradient(165deg, rgba(30,41,59,.94), rgba(15,23,42,.96));
+    border: 1px solid rgba(148,163,184,.24);
+    border-radius: 28px; padding: 22px 22px 16px;
+    box-shadow: 0 42px 90px rgba(2,6,23,.7), 0 0 0 1px rgba(34,211,238,.05);
+    backdrop-filter: blur(10px);
+  }
+  .vc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .vc-head img { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+  .vc-title { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .vc-title strong { font-size: .84rem; letter-spacing: .18em; font-weight: 800; }
+  .vc-title span { font-size: .8rem; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(45,212,191,.7); animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.6); } 70% { box-shadow: 0 0 0 9px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+  .vc-local { margin-left: auto; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); background: rgba(45,212,191,.12); border: 1px solid rgba(45,212,191,.4); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .vc-quote {
+    margin: 18px 0 6px; font-size: 1.3rem; line-height: 1.42; font-weight: 600; letter-spacing: -.01em; color: var(--fg);
+  }
+  .vc-quote::before { content: "«"; color: var(--cyan); margin-right: 2px; }
+  .vc-quote::after { content: "»"; color: var(--cyan); margin-left: 2px; }
+  .wave { display: flex; align-items: center; gap: 4px; height: 38px; margin: 16px 0 10px; }
+  .wave i {
+    display: block; width: 4px; flex: 1; max-width: 6px; border-radius: 4px;
+    height: var(--h, 50%);
+    background: linear-gradient(180deg, var(--cyan), var(--teal));
+    transform-origin: center; opacity: .95;
+    animation: bar 1.05s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  @keyframes bar { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+  .vc-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(51,65,85,.7); padding-top: 12px; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .vc-foot span { display: inline-flex; align-items: center; gap: 6px; }
+  .vc-foot svg { width: 14px; height: 14px; color: var(--teal); flex: none; }
+  .chip {
+    position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-radius: 14px; white-space: nowrap;
+    background: rgba(23,33,54,.92); border: 1px solid rgba(148,163,184,.3);
+    box-shadow: 0 18px 44px rgba(2,6,23,.6); backdrop-filter: blur(8px);
+    font-size: .82rem; font-weight: 700; color: var(--fg);
+  }
+  .chip svg { width: 16px; height: 16px; color: var(--cyan); flex: none; }
+  .chip.c1 { top: 8px; right: 4px; transform: rotate(1.6deg); }
+  .chip.c3 { top: 8px; left: 4px; transform: rotate(-1.4deg); }
+  .chip.c2 { bottom: 10px; left: 50%; transform: translateX(-50%) rotate(-1deg); }
+  @media (max-width: 1080px) { .chip.c3 { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .chip.c1 { animation: floaty 6.5s ease-in-out infinite; }
+    .chip.c2 { animation: floaty 7.5s ease-in-out -2s infinite; }
+    .chip.c3 { animation: floaty 7s ease-in-out -4s infinite; }
+  }
+  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @media (prefers-reduced-motion: reduce) { .wave i { animation: none; transform: scaleY(var(--s, .6)); } }
+  @media (max-width: 560px) { .chip.c1 { display: none; } .chip.c2 { bottom: 6px; font-size: .78rem; } }
+
+  @media (max-width: 560px) {
+    .hero .cta a { flex: 1 1 100%; justify-content: center; }
+    .badges li { font-size: .74rem; padding: 5px 10px; }
+  }
 
   /* feature cards */
   .grid { display: grid; gap: 16px; }
@@ -283,11 +340,42 @@
         </div>
         <p class="fine">Funciona sin internet con IA local · Licencia MIT · Android 9 o superior</p>
       </div>
-      <div class="hero-art">
-        <div class="phone">
-          <img src="screenshots/main.png" alt="Pantalla principal de Klara mostrando la descripción de lo que hay delante" width="1080" height="2410">
+      <div class="stage" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="halo"></div>
+        <article class="voice-card">
+          <header class="vc-head">
+            <img src="assets/icon-192.png" alt="">
+            <div class="vc-title">
+              <strong>KLARA</strong>
+              <span><span class="live-dot"></span>Modo continuo · en vivo</span>
+            </div>
+            <span class="vc-local">sin internet</span>
+          </header>
+          <p class="vc-quote">Delante hay una mesa con una taza roja, un cuaderno abierto y una ventana con luz de tarde.</p>
+          <div class="wave">
+            <i style="--h:38%;--d:0s"></i><i style="--h:62%;--d:.09s"></i><i style="--h:48%;--d:.18s"></i><i style="--h:80%;--d:.27s"></i>
+            <i style="--h:55%;--d:.36s"></i><i style="--h:92%;--d:.45s"></i><i style="--h:60%;--d:.54s"></i><i style="--h:74%;--d:.63s"></i>
+            <i style="--h:44%;--d:.72s"></i><i style="--h:86%;--d:.81s"></i><i style="--h:52%;--d:.9s"></i><i style="--h:78%;--d:.99s"></i>
+            <i style="--h:40%;--d:1.08s"></i><i style="--h:68%;--d:1.17s"></i><i style="--h:50%;--d:1.26s"></i><i style="--h:58%;--d:1.35s"></i>
+          </div>
+          <footer class="vc-foot">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Local · Gemma 4 E2B</span>
+            <span>0 € por descripción</span>
+          </footer>
+        </article>
+        <div class="chip c1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+          «Klara, mira»
         </div>
-        <img class="float-icon" src="assets/icon-512.png" alt="" aria-hidden="true">
+        <div class="chip c2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.4"/><circle cx="17.5" cy="14" r="3.4"/><path d="M9.9 14c.9-1.6 3.3-1.6 4.2 0"/><path d="M3.1 13 4 9.2h2.4M20.9 13 20 9.2h-2.4"/></svg>
+          Gafas conectadas · 82 %
+        </div>
+        <div class="chip c3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          Te lo dice en voz alta
+        </div>
       </div>
     </div>
   </section>
