@@ -14,6 +14,8 @@ Di **«Klara, mira»** y escucha lo que tienes delante. Tus gafas Mentra Live to
 
 Necesitas **Android 9 o superior** y unas **gafas Mentra Live** para usar la app. La demostración web se puede escuchar sin gafas.
 
+**Código abierto con una exclusión para Anthropic y sus afiliadas.** Consulta la sección 2 de la [licencia MIT + NO CLAUDE](LICENSE).
+
 ---
 
 ## Qué hace (v0.3)
