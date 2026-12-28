@@ -11,12 +11,15 @@ import android.speech.SpeechRecognizer
 import java.text.Normalizer
 
 /**
- * Hands-free keyword control built on Android's SpeechRecognizer: hears "mira" (start) and
- * "para" / "detente" / "silencio" / "deja de mirar" (stop). Must be used from the main thread.
+ * Hands-free keyword control built on Android's SpeechRecognizer.
+ * «Klara, mira» = one-shot description · «Klara, continuo» = continuous mode ·
+ * «Klara, para» / «detente» / «deja de mirar» = stop · «Klara, ayuda» = read the commands.
+ * Must be used from the main thread.
  */
 class VoiceCommands(
     context: Context,
-    private val onActivate: () -> Unit,
+    private val onDescribe: () -> Unit,
+    private val onContinuous: () -> Unit,
     private val onDeactivate: () -> Unit,
     private val onHelp: () -> Unit,
 ) : RecognitionListener {
@@ -27,11 +30,18 @@ class VoiceCommands(
     private var paused = false
     private var lastActionAt = 0L
 
-    private val activatePhrases = listOf(
-        "klara mira", "clara mira", "klara activa", "clara activa", "klara empieza", "clara empieza",
-        "mentra mira", "menta mira", "mentra activa", "mentra empieza",
-        "empieza a mirar", "que hay delante", "que tienes delante",
+    private val continuousPhrases = listOf(
+        "klara continuo", "clara continuo", "klara modo continuo", "clara modo continuo", "modo continuo",
+        "klara activa", "clara activa", "klara empieza", "clara empieza", "empieza a mirar",
+        "klara mira siempre", "clara mira siempre", "klara mirando", "clara mirando",
+        "mentra continuo", "mentra modo continuo",
+    )
+    private val describePhrases = listOf(
+        "klara mira", "clara mira", "klara describe", "clara describe",
+        "klara que hay delante", "clara que hay delante",
+        "que hay delante", "que tienes delante",
         "describeme", "describeme lo que ves", "describelo",
+        "mentra mira", "menta mira",
     )
     private val deactivatePhrases = listOf(
         "klara para", "clara para", "klara detente", "clara detente", "klara pausa", "clara pausa",
@@ -135,6 +145,14 @@ class VoiceCommands(
                 }
                 return
             }
+            // «continuo» before «mira»: "klara mira siempre" must not read as a one-shot.
+            if (continuousPhrases.any { hasPhrase(t, it) }) {
+                if (now - lastActionAt > 1200) {
+                    lastActionAt = now
+                    onContinuous()
+                }
+                return
+            }
             if (deactivatePhrases.any { hasPhrase(t, it) }) {
                 if (now - lastActionAt > 1200) {
                     lastActionAt = now
@@ -142,10 +160,10 @@ class VoiceCommands(
                 }
                 return
             }
-            if (activatePhrases.any { hasPhrase(t, it) }) {
+            if (describePhrases.any { hasPhrase(t, it) }) {
                 if (now - lastActionAt > 1200) {
                     lastActionAt = now
-                    onActivate()
+                    onDescribe()
                 }
                 return
             }

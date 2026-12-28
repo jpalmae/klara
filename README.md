@@ -16,9 +16,12 @@ Incluye además un [narrador de escritorio](narrator/) que describe en vivo la c
 - **Describir bajo demanda**: botón gigante en pantalla *¿QUÉ HAY DELANTE?* o el **botón de las
   gafas** (evento `onButtonPress`), con vibración al disparar.
 - **Modo continuo**: describe cada N segundos (2–12 s), en silencio si la escena no cambió.
-- **Manos libres por voz**: di **«Klara, mira»** para activar el modo continuo,
-  **«Klara, para»** (o «detente», «deja de mirar») para desactivarlo y **«Klara, ayuda»** para que
-  te recuerde los comandos.
+- **Manos libres por voz**: di **«Klara, mira»** para una descripción puntual, **«Klara, continuo»**
+  para el modo continuo, **«Klara, para»** (o «detente») para desactivarlo y **«Klara, ayuda»**
+  para que te recuerde los comandos.
+- **Motor local ya cargado**: al elegir «Local» (o al abrir la app con ese motor) el modelo se carga
+  en memoria en ese momento, no en la primera descripción; la cabecera indica el modelo y su estado
+  («Local · Gemma 4 E2B · cargando…» → «… · listo»).
 - **Voz**: TTS de Android en español, velocidad ajustable, botón *Silenciar*, "Probar voz"
   y **selector de acento** (Automática —latinoamericano primero— o las voces en español que
   ofrezca el motor TTS del teléfono; al elegir una reproduce una frase de prueba y la guarda).
@@ -160,14 +163,16 @@ En el teléfono: conceder Bluetooth, Micrófono y Notificaciones; abrir la app �
 ## Comandos de voz (manos libres)
 
 Ajustes → *Comandos de voz*: escucha con `SpeechRecognizer` (es-ES, resultados parciales) mientras la
-app está abierta; se pausa mientras habla el TTS para no oírse a sí misma.
-- Activar: «Klara, mira» («clara mira», «klara activa»), «Klara, empieza», «empieza a mirar»,
-  «qué hay delante», «qué tienes delante», «descríbeme», «descríbelo» (también acepta «mentra mira»
-  y variantes).
-- Desactivar: «Klara, para» («clara para»), «Klara, detente», «Klara, pausa», «Klara, basta»,
-  «detente», «deja de mirar», «para de mirar», «no mires más» (y «mentra para»).
-- Ayuda: «Klara, ayuda» (o «Klara, comandos», «¿Klara, qué puedo decir?») — lee en voz alta la
-  lista de comandos disponibles.
+app está abierta; se pausa mientras habla el TTS para no oírse a sí misma. Al reabrir la app se
+restauran las opciones de la última vez (motor, proveedor, voz y modo continuo).
+
+- **Descripción puntual**: «Klara, mira» («clara mira»), «Klara, describe», «qué hay delante»,
+  «descríbeme», «descríbelo» — describe una vez, sin activar el modo continuo.
+- **Modo continuo**: «Klara, continuo», «Klara, modo continuo», «Klara, mira siempre»,
+  «empieza a mirar», «Klara, activa» — lo enciende (si ya está, describe al momento).
+- **Desactivar**: «Klara, para» («clara para»), «Klara, detente», «Klara, pausa», «Klara, basta»,
+  «detente», «deja de mirar», «para de mirar» (y variantes «mentra …»).
+- **Ayuda**: «Klara, ayuda» (o «Klara, comandos») — lee en voz alta la lista de comandos.
 
 ## Notas y limitaciones conocidas
 

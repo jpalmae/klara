@@ -143,6 +143,11 @@ class LocalVlmEngine(
         }
     }
 
+    /** Loads the model now, so the first "describe" doesn't pay the startup cost. */
+    suspend fun warmUp() {
+        ensureEngine()
+    }
+
     override suspend fun describe(jpeg: ByteArray, question: String, previous: String?): String =
         withContext(Dispatchers.Default) {
             val eng = ensureEngine()

@@ -75,6 +75,8 @@ data class GuideState(
     val voices: List<VoiceOption> = emptyList(),
     val login: DeviceLoginState = DeviceLoginState(),
     val voiceCommands: Boolean = false,
+    val localLoading: Boolean = false,
+    val localReady: Boolean = false,
     /** Bumped whenever prefs the UI reads directly change (forces recomposition). */
     val rev: Int = 0,
 )
@@ -86,7 +88,7 @@ class GuideController(context: Context) {
     private val tts = TtsNarrator(app).also { it.rate = prefs.speechRate }
     private val receiver = PhotoReceiver { id, jpeg -> onPhotoReceived(id, jpeg) }
     private val pending = ConcurrentHashMap<String, CompletableDeferred<ByteArray>>()
-    private val _state = MutableStateFlow(GuideState(engineLabel = currentEngineLabel(), voiceCommands = prefs.voiceCommands))
+    private val _state = MutableStateFlow(GuideState(voiceCommands = prefs.voiceCommands))
     val state: StateFlow<GuideState> = _state.asStateFlow()
 
     private val callback = object : MentraBluetoothSdkCallback() {
@@ -130,13 +132,15 @@ class GuideController(context: Context) {
     private val voiceCommands by lazy {
         VoiceCommands(
             app,
-            onActivate = { voiceActivate() },
+            onDescribe = { voiceDescribe() },
+            onContinuous = { voiceContinuous() },
             onDeactivate = { voiceDeactivate() },
             onHelp = { voiceHelp() },
         )
     }
 
     init {
+        _state.update { it.copy(engineLabel = currentEngineLabel()) }
         // TTS initializes asynchronously: refresh the voice list and apply the saved voice once ready.
         val onTtsReady = {
             val saved = prefs.ttsVoice
@@ -164,7 +168,10 @@ class GuideController(context: Context) {
     fun start() {
         _state.update { it.copy(engineLabel = currentEngineLabel()) }
         connectSaved()
+        if (prefs.engine == "local") preloadLocalModel()
         if (prefs.voiceCommands) main.post { voiceCommands.start() }
+        // Restore the continuous-mode choice from last time.
+        if (prefs.continuous && !_state.value.continuous) setContinuous(true)
     }
 
     fun shutdown() {
@@ -355,14 +362,30 @@ class GuideController(context: Context) {
 
     // ------------------------------------------------------------- engines ----
 
-    private fun currentEngineLabel(): String =
-        if (prefs.engine == "local") {
-            val name = if (prefs.localModelPath.isNotBlank()) File(prefs.localModelPath).name else "sin modelo"
-            "Local · $name"
-        } else {
-            val p = providerById(prefs.cloudProvider)
-            "Nube · " + if (p.id == "custom") "Personalizado" else p.label
+    private fun modelDisplayName(fileName: String): String {
+        val base = fileName.substringBeforeLast('.').removeSuffix("-it")
+        return base.split('-', '_', ' ').filter { it.isNotBlank() }.joinToString(" ") { part ->
+            if (part.length <= 4 && part.any { ch -> ch.isDigit() }) part.uppercase()
+            else part.replaceFirstChar { ch -> ch.uppercaseChar() }
         }
+    }
+
+    private fun currentEngineLabel(): String {
+        if (prefs.engine == "local") {
+            val path = prefs.localModelPath.ifBlank { prefs.defaultModelPath(app) }
+            val f = File(path)
+            if (!f.isFile) return "Local · sin modelo (Ajustes)"
+            val name = modelDisplayName(f.name)
+            val st = _state.value
+            return when {
+                st.localLoading -> "Local · $name · cargando…"
+                st.localReady -> "Local · $name · listo"
+                else -> "Local · $name"
+            }
+        }
+        val p = providerById(prefs.cloudProvider)
+        return "Nube · " + if (p.id == "custom") "Personalizado" else p.label
+    }
 
     private suspend fun engineForRequest(): VlmEngine {
         if (prefs.engine == "local") return localEngineFor(prefs.localModelPath, prefs.localUseGpu)
@@ -412,6 +435,39 @@ class GuideController(context: Context) {
     fun setEngine(value: String) {
         prefs.engine = value
         refreshLabel()
+        // Choosing local loads the model right now instead of waiting for the first "describe".
+        if (value == "local") preloadLocalModel()
+    }
+
+    private var preloadJob: Job? = null
+
+    /** Loads the local model into memory right away (when "Local" is picked or the app opens). */
+    fun preloadLocalModel() {
+        if (_state.value.localLoading) return
+        preloadJob?.cancel()
+        preloadJob = scope.launch {
+            val path = prefs.localModelPath.ifBlank { prefs.defaultModelPath(app) }
+            if (!File(path).isFile) {
+                _state.update { it.copy(localLoading = false, localReady = false) }
+                refreshLabel()
+                return@launch
+            }
+            prefs.localModelPath = path
+            _state.update { it.copy(localLoading = true, localReady = false) }
+            refreshLabel()
+            try {
+                localEngineFor(path, prefs.localUseGpu).warmUp()
+                _state.update { it.copy(localLoading = false, localReady = true) }
+            } catch (e: CancellationException) {
+                _state.update { it.copy(localLoading = false) }
+                throw e
+            } catch (e: Exception) {
+                _state.update {
+                    it.copy(localLoading = false, localReady = false, error = "No se pudo cargar el modelo local: ${friendlyError(e)}")
+                }
+            }
+            refreshLabel()
+        }
     }
 
     fun refreshLabel() {
@@ -545,17 +601,19 @@ class GuideController(context: Context) {
         _state.update { it.copy(voiceCommands = on) }
         if (on) main.post { voiceCommands.start() } else main.post { voiceCommands.stop() }
         tts.speak(
-            if (on) "Comandos de voz activados. Di Klara mira para activar, Klara para para desactivar, y Klara ayuda para escuchar los comandos."
+            if (on) "Comandos de voz activados. Di Klara mira para una descripción puntual, Klara continuo para el modo continuo, Klara ayuda para escuchar los comandos."
             else "Comandos de voz desactivados"
         )
     }
 
-    private fun voiceActivate() {
-        if (!_state.value.continuous) {
-            setContinuous(true)
-        } else {
-            describeNow()
-        }
+    /** «Klara, mira» -> one-shot description; doesn't turn continuous mode on. */
+    private fun voiceDescribe() {
+        describeNow()
+    }
+
+    /** «Klara, continuo» -> turns continuous mode on (or refreshes right away if already on). */
+    private fun voiceContinuous() {
+        if (_state.value.continuous) describeNow() else setContinuous(true)
     }
 
     private fun voiceDeactivate() {
@@ -569,8 +627,8 @@ class GuideController(context: Context) {
 
     private fun voiceHelp() {
         tts.speak(
-            "Puedes decir: Klara, mira, para activarme. Klara, para, Klara, detente, o deja de mirar, para desactivarme. " +
-                "Y Klara, ayuda, para escuchar esta lista."
+            "Puedes decir: Klara, mira, para una descripción puntual. Klara, continuo, para el modo continuo. " +
+                "Klara, para o Klara, detente, para desactivarlo. Y Klara, ayuda, para escuchar esta lista."
         )
     }
 
@@ -585,7 +643,7 @@ class GuideController(context: Context) {
         } catch (_: Exception) {
         }
         if (path.startsWith(app.filesDir.path)) prefs.localModelPath = ""
-        _state.update { it.copy(download = DownloadState(), engineLabel = currentEngineLabel()) }
+        _state.update { it.copy(download = DownloadState(), localReady = false, localLoading = false, engineLabel = currentEngineLabel()) }
     }
 
     fun setIntervalSec(sec: Int) {
@@ -594,6 +652,7 @@ class GuideController(context: Context) {
 
     fun setLocalGpu(useGpu: Boolean) {
         prefs.localUseGpu = useGpu
+        if (prefs.engine == "local") preloadLocalModel()
     }
 
     fun stopSpeaking() {
@@ -605,6 +664,7 @@ class GuideController(context: Context) {
     }
 
     fun setContinuous(on: Boolean) {
+        prefs.continuous = on
         _state.update { it.copy(continuous = on) }
         continuousJob?.cancel()
         continuousJob = null
@@ -688,6 +748,7 @@ class GuideController(context: Context) {
                 )
             }
             tts.speak("Modelo local descargado")
+            preloadLocalModel()
         } catch (e: Exception) {
             try {
                 conn?.disconnect()
@@ -735,6 +796,7 @@ class GuideController(context: Context) {
                     )
                 }
                 tts.speak("Modelo local listo")
+                preloadLocalModel()
             } catch (e: Exception) {
                 _state.update { it.copy(download = DownloadState(error = friendlyError(e))) }
             }

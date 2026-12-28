@@ -605,7 +605,7 @@ private fun SettingsScreen(controller: GuideController, state: GuideState, onBac
                     Text("Aceleración por GPU", color = Color.White, fontSize = 16.sp)
                     Text("Más rápido en teléfonos compatibles", color = Muted, fontSize = 12.sp)
                 }
-                Switch(checked = prefs.localUseGpu, onCheckedChange = { prefs.localUseGpu = it })
+                Switch(checked = prefs.localUseGpu, onCheckedChange = { controller.setLocalGpu(it) })
             }
             Spacer(Modifier.height(4.dp))
             Text(
@@ -660,7 +660,7 @@ private fun SettingsScreen(controller: GuideController, state: GuideState, onBac
             Column(Modifier.weight(1f)) {
                 Text("Escuchar «Klara, mira» y «Klara, para»", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Di «Klara, mira» para activar el modo continuo, «Klara, para», «detente» o «deja de mirar» para desactivarlo, y «Klara, ayuda» para escuchar esta lista. Escucha con el micrófono del teléfono mientras la app está abierta.",
+                    "Di «Klara, mira» para una descripción puntual, «Klara, continuo» para el modo continuo, «Klara, para» o «detente» para desactivarlo, y «Klara, ayuda» para escuchar esta lista. Escucha con el micrófono del teléfono mientras la app está abierta.",
                     color = Muted,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,

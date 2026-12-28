@@ -92,10 +92,15 @@ class Prefs(context: Context) {
         get() = sp.getLong("codex_expires_at", 0L)
         set(v) = sp.edit().putLong("codex_expires_at", v).apply()
 
-    /** Hands-free voice commands ("mira" / "para"). */
+    /** Hands-free voice commands ("Klara, mira" / "Klara, continuo" / "Klara, para"). */
     var voiceCommands: Boolean
         get() = sp.getBoolean("voice_commands", false)
         set(v) = sp.edit().putBoolean("voice_commands", v).apply()
+
+    /** Last continuous-mode choice; restored when the app opens again. */
+    var continuous: Boolean
+        get() = sp.getBoolean("continuous", false)
+        set(v) = sp.edit().putBoolean("continuous", v).apply()
 
     fun defaultModelPath(context: Context): String = File(context.filesDir, "models/$MODEL_FILENAME").path
 
