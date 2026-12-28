@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klara — tus ojos, en palabras | guía por voz para gafas inteligentes</title>
+<title>Klara — tu entorno, en palabras | guía por voz para gafas inteligentes</title>
 <meta name="description" content="Klara convierte unas gafas inteligentes en un guía por voz: la IA describe en español lo que tienes delante y el teléfono te lo lee. Gratis, código abierto y con IA local en tu teléfono.">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Klara — tus ojos, en palabras">
+<meta property="og:title" content="Klara — tu entorno, en palabras">
 <meta property="og:description" content="Guía por voz para gafas inteligentes: IA local en tu teléfono, gratis, abierta y sin suscripciones obligatorias.">
-<meta property="og:image" content="assets/icon-512.png">
+<meta property="og:image" content="https://jpalmae.github.io/klara/assets/icon-512.png">
 <meta property="og:type" content="website">
 <style>
   :root {
@@ -92,106 +92,53 @@
   .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
   .btn svg { width: 20px; height: 20px; }
 
-  /* hero */
-  .hero { position: relative; overflow: hidden; padding: 76px 0 84px; }
-  .hero::before {
-    content: ""; position: absolute; inset: -30% -10% auto -10%; height: 120%;
-    background:
-      radial-gradient(46% 52% at 18% 22%, rgba(29,78,216,.38), transparent 70%),
-      radial-gradient(38% 44% at 82% 18%, rgba(34,211,238,.20), transparent 70%),
-      radial-gradient(40% 46% at 60% 90%, rgba(13,148,136,.16), transparent 70%);
-    pointer-events: none;
-  }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-  @media (max-width: 940px) { .hero .wrap { grid-template-columns: 1fr; } }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 0; list-style: none; }
-  .badges li {
-    font-size: .8rem; font-weight: 700; letter-spacing: .02em;
-    padding: 6px 12px; border-radius: 999px;
-    background: rgba(34,211,238,.10); color: var(--cyan);
-    border: 1px solid rgba(34,211,238,.35);
-  }
-  .badges li.b-blue { background: rgba(59,130,246,.14); color: #BFDBFE; border-color: rgba(59,130,246,.45); }
-  .badges li.b-teal { background: rgba(45,212,191,.10); color: var(--teal); border-color: rgba(45,212,191,.4); }
-  .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); font-weight: 800; letter-spacing: -0.03em; }
-  .hero h1 em { font-style: normal; color: var(--cyan); }
-  .hero .lead { font-size: 1.22rem; }
-  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
-  .hero .fine { color: var(--muted); font-size: .9rem; }
 
-  /* hero stage: landing-style composition (no raw screenshot) */
-  .stage { position: relative; justify-self: center; width: 100%; max-width: 470px; padding: 60px 8px 64px; }
-  .stage .ring {
-    position: absolute; inset: 6% 4%; border-radius: 50%;
-    background: conic-gradient(from 200deg, rgba(34,211,238,0), rgba(34,211,238,.55), rgba(29,78,216,.65), rgba(13,148,136,.45), rgba(34,211,238,0));
-    filter: blur(46px); opacity: .5; z-index: 0;
+  html { scroll-padding-top: 88px; }
+  :focus-visible { outline: 3px solid #fde047; outline-offset: 4px; }
+  .nav { height: 82px; }
+  .repo { color: white; border-color: #53627b; padding: 9px 16px; }
+  .hero { background: radial-gradient(ellipse at 77% 48%, #103d53, transparent 52%), #091326; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; }
+  h1 { font-size: clamp(3rem, 6.25vw, 4.85rem); line-height: 1.04; letter-spacing: -.058em; margin: 22px 0; }
+  h1 span { display: block; color: #55e4da; }
+  .hero .lead { font-size: 1.19rem; color: #c4d1e4; max-width: 42ch; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 20px; }
+  #play { background:#5ce7da; color:#07182a; cursor:pointer; font-family:inherit; }
+  #play:hover { background:#97fff0; }
+  #play::before { content:""; width:15px; height:16px; background:currentColor; clip-path:polygon(8% 0,100% 50%,8% 100%); }
+  #play.playing::before { clip-path:none; border-radius:3px; }
+  [hidden] { display:none; }
+  .fine { color: var(--muted); font-size:.94rem; margin:0; }
+  .scene { margin:0; position:relative; }
+  .photo { position:relative; }
+  .photo img { width:100%; border-radius:28px; aspect-ratio:1.16; object-fit:cover; object-position:center 75%; }
+  .photo::after { content:""; position:absolute; inset:20px 20px 52px; border:3px solid white; border-radius:14px;
+    clip-path: polygon(0 0,32px 0,32px 6px,calc(100% - 32px) 6px,calc(100% - 32px) 0,100% 0,
+      100% 32px,calc(100% - 6px) 32px,calc(100% - 6px) calc(100% - 32px),100% calc(100% - 32px),
+      100% 100%,calc(100% - 32px) 100%,calc(100% - 32px) calc(100% - 6px),32px calc(100% - 6px),
+      32px 100%,0 100%,0 calc(100% - 32px),6px calc(100% - 32px),6px 32px,0 32px); }
+  .scene figcaption { position:relative; margin:-30px 5% 0; background:#15253c; border:1px solid #425571; border-radius:20px; padding:18px 22px; box-shadow:0 18px 42px #02081766; }
+  .sound { display:flex; align-items:center; gap:16px; color:#64ede1; font-weight:700; font-size:.88rem; margin-bottom:8px; }
+  .wave { flex:1; height:28px; display:flex; align-items:center; gap:3px; }
+  .wave i { flex:1; border-radius:5px; background:currentColor; }
+  .tech-grid > * { min-width:0; overflow-x:auto; }
+  @media (prefers-reduced-motion:no-preference) {
+    .speaking i { animation:pulse .5s infinite alternate; }
+    @keyframes pulse { to { transform:scaleY(.25); } }
   }
-  .stage .halo {
-    position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%;
-    border: 1px solid rgba(34,211,238,.22); z-index: 0; left: 13%; top: 10%;
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  @media (max-width:900px) {
+    .nav nav { display:none; }
+    .nav { justify-content:space-between; height:70px; }
+    .hero .wrap { grid-template-columns:minmax(0,1fr); gap:36px; max-width:620px; }
+    .hero { padding:44px 0; }
+    h1 { font-size:clamp(2.5rem,11.6vw,4.6rem); }
+    .scene figcaption { margin:-24px 2% 0; padding:16px; }
+    .nav .brand img { height:28px; }
+    .btn { padding:13px 14px; }
+    .wave { gap:1px; }
   }
-  .stage .halo::after {
-    content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed rgba(148,163,184,.22);
-  }
-  .voice-card {
-    position: relative; z-index: 2; margin: 0;
-    background: linear-gradient(165deg, rgba(30,41,59,.94), rgba(15,23,42,.96));
-    border: 1px solid rgba(148,163,184,.24);
-    border-radius: 28px; padding: 22px 22px 16px;
-    box-shadow: 0 42px 90px rgba(2,6,23,.7), 0 0 0 1px rgba(34,211,238,.05);
-    backdrop-filter: blur(10px);
-  }
-  .vc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .vc-head img { width: 44px; height: 44px; border-radius: 12px; flex: none; }
-  .vc-title { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-  .vc-title strong { font-size: .84rem; letter-spacing: .18em; font-weight: 800; }
-  .vc-title span { font-size: .8rem; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; }
-  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(45,212,191,.7); animation: pulse 2.2s ease-out infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(45,212,191,.6); } 70% { box-shadow: 0 0 0 9px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
-  .vc-local { margin-left: auto; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); background: rgba(45,212,191,.12); border: 1px solid rgba(45,212,191,.4); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-  .vc-quote {
-    margin: 18px 0 6px; font-size: 1.3rem; line-height: 1.42; font-weight: 600; letter-spacing: -.01em; color: var(--fg);
-  }
-  .vc-quote::before { content: "«"; color: var(--cyan); margin-right: 2px; }
-  .vc-quote::after { content: "»"; color: var(--cyan); margin-left: 2px; }
-  .wave { display: flex; align-items: center; gap: 4px; height: 38px; margin: 16px 0 10px; }
-  .wave i {
-    display: block; width: 4px; flex: 1; max-width: 6px; border-radius: 4px;
-    height: var(--h, 50%);
-    background: linear-gradient(180deg, var(--cyan), var(--teal));
-    transform-origin: center; opacity: .95;
-    animation: bar 1.05s ease-in-out infinite; animation-delay: var(--d, 0s);
-  }
-  @keyframes bar { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
-  .vc-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(51,65,85,.7); padding-top: 12px; font-size: .78rem; color: var(--muted); font-weight: 600; }
-  .vc-foot span { display: inline-flex; align-items: center; gap: 6px; }
-  .vc-foot svg { width: 14px; height: 14px; color: var(--teal); flex: none; }
-  .chip {
-    position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px;
-    padding: 10px 14px; border-radius: 14px; white-space: nowrap;
-    background: rgba(23,33,54,.92); border: 1px solid rgba(148,163,184,.3);
-    box-shadow: 0 18px 44px rgba(2,6,23,.6); backdrop-filter: blur(8px);
-    font-size: .82rem; font-weight: 700; color: var(--fg);
-  }
-  .chip svg { width: 16px; height: 16px; color: var(--cyan); flex: none; }
-  .chip.c1 { top: 8px; right: 4px; transform: rotate(1.6deg); }
-  .chip.c3 { top: 8px; left: 4px; transform: rotate(-1.4deg); }
-  .chip.c2 { bottom: 10px; left: 50%; transform: translateX(-50%) rotate(-1deg); }
-  @media (max-width: 1080px) { .chip.c3 { display: none; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .chip.c1 { animation: floaty 6.5s ease-in-out infinite; }
-    .chip.c2 { animation: floaty 7.5s ease-in-out -2s infinite; }
-    .chip.c3 { animation: floaty 7s ease-in-out -4s infinite; }
-  }
-  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-  @media (prefers-reduced-motion: reduce) { .wave i { animation: none; transform: scaleY(var(--s, .6)); } }
-  @media (max-width: 560px) { .chip.c1 { display: none; } .chip.c2 { bottom: 6px; font-size: .78rem; } }
-
-  @media (max-width: 560px) {
-    .hero .cta a { flex: 1 1 100%; justify-content: center; }
-    .badges li { font-size: .74rem; padding: 5px 10px; }
-  }
-
+  @media (max-width:430px) { .actions .btn { width:100%; justify-content:center; } }
   /* feature cards */
   .grid { display: grid; gap: 16px; }
   .g3 { grid-template-columns: repeat(3, 1fr); }
@@ -300,81 +247,58 @@
       <img src="assets/logo-horizontal-dark.png" alt="KLARA — IA de visión y audio descripción">
     </a>
     <nav aria-label="Secciones">
-      <a href="#que-hace">Qué hace</a>
       <a href="#como-funciona">Cómo funciona</a>
+      <a href="#que-hace">Funciones</a>
       <a href="#ia-local">IA local</a>
-      <a href="#gratis">Gratis y abierta</a>
       <a href="#capturas">Capturas</a>
-      <a href="#tecnico">Técnico</a>
-      <a href="https://github.com/jpalmae/klara" rel="noopener">GitHub ↗</a>
     </nav>
+    <a class="btn repo" href="https://github.com/jpalmae/klara"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg> GitHub</a>
   </div>
 </header>
-
 <main id="main">
-
-  <!-- ================= HERO ================= -->
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <ul class="badges">
-          <li>Gratis · Código abierto</li>
-          <li class="b-teal">IA local en tu teléfono</li>
-          <li class="b-blue">Sin suscripciones obligatorias</li>
-        </ul>
-        <h1>Tus ojos, <em>en palabras.</em></h1>
-        <p class="lead">
-          <strong>Klara</strong> convierte unas gafas inteligentes en un guía por voz: las gafas miran,
-          la inteligencia artificial describe en español lo que tienes delante y el teléfono te lo lee en voz alta.
-        </p>
-        <p class="lead" style="font-size:1.02rem">
-          Pensada para personas ciegas o con baja visión, y útil para cualquiera que quiera «oír» una etiqueta,
-          un menú o lo que le rodea.
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/jpalmae/klara" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            Ver en GitHub
-          </a>
-          <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+        <div class="kicker">Guía por voz para Android</div>
+        <h1>Tu entorno, <span>en palabras.</span></h1>
+        <p class="lead">Di «Klara, mira» y escucha en español lo que tienes delante. Klara usa la cámara de tus gafas Mentra Live y la voz de tu teléfono.</p>
+        <div class="actions">
+          <button class="btn" id="play" hidden>Escuchar ejemplo</button>
+          <a class="btn btn-ghost" href="#instalar">Cómo instalar <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="fine">Funciona sin internet con IA local · Licencia MIT · Android 9 o superior</p>
+        <p role="status" id="status"></p>
+        <p class="fine">Android 9+ · Gratis · Código abierto</p>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="ring"></div>
-        <div class="halo"></div>
-        <article class="voice-card">
-          <header class="vc-head">
-            <img src="assets/icon-192.png" alt="">
-            <div class="vc-title">
-              <strong>KLARA</strong>
-              <span><span class="live-dot"></span>Modo continuo · en vivo</span>
-            </div>
-            <span class="vc-local">sin internet</span>
-          </header>
-          <p class="vc-quote">Delante hay una mesa con una taza roja, un cuaderno abierto y una ventana con luz de tarde.</p>
-          <div class="wave">
-            <i style="--h:38%;--d:0s"></i><i style="--h:62%;--d:.09s"></i><i style="--h:48%;--d:.18s"></i><i style="--h:80%;--d:.27s"></i>
-            <i style="--h:55%;--d:.36s"></i><i style="--h:92%;--d:.45s"></i><i style="--h:60%;--d:.54s"></i><i style="--h:74%;--d:.63s"></i>
-            <i style="--h:44%;--d:.72s"></i><i style="--h:86%;--d:.81s"></i><i style="--h:52%;--d:.9s"></i><i style="--h:78%;--d:.99s"></i>
-            <i style="--h:40%;--d:1.08s"></i><i style="--h:68%;--d:1.17s"></i><i style="--h:50%;--d:1.26s"></i><i style="--h:58%;--d:1.35s"></i>
-          </div>
-          <footer class="vc-foot">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Local · Gemma 4 E2B</span>
-            <span>0 € por descripción</span>
-          </footer>
-        </article>
-        <div class="chip c1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-          «Klara, mira»
+      <figure class="scene">
+        <div class="photo"><img src="assets/calle.jpg" alt="Calle peatonal soleada junto a una cafetería"></div>
+        <figcaption>
+          <div class="sound">Ejemplo de voz <span class="wave" aria-hidden="true"></span></div>
+          <span id="description">A tu derecha hay una bicicleta turquesa con flores amarillas en la canasta. A la izquierda, hay mesas bajo unas sombrillas.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CÓMO FUNCIONA ================= -->
+  <section class="alt" id="como-funciona">
+    <div class="wrap">
+      <div class="kicker">En tres pasos</div>
+      <h2>Cómo funciona</h2>
+      <div class="steps" style="margin-top:34px">
+        <div class="step">
+          <h3>Las gafas miran</h3>
+          <p>Las gafas inteligentes hacen una foto de lo que tienes delante y la envían al teléfono. Tú solo pulsas su botón… o lo pides hablando.</p>
+          <span class="tag">1 toque · o «Klara, mira»</span>
         </div>
-        <div class="chip c2">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.4"/><circle cx="17.5" cy="14" r="3.4"/><path d="M9.9 14c.9-1.6 3.3-1.6 4.2 0"/><path d="M3.1 13 4 9.2h2.4M20.9 13 20 9.2h-2.4"/></svg>
-          Gafas conectadas · 82 %
+        <div class="step">
+          <h3>La IA lo describe</h3>
+          <p>Un modelo de visión (en tu teléfono o en la nube si tú lo eliges) escribe una frase corta y clara en español sobre la imagen.</p>
+          <span class="tag">local · o nube opcional</span>
         </div>
-        <div class="chip c3">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-          Te lo dice en voz alta
+        <div class="step">
+          <h3>Lo escuchas</h3>
+          <p>El teléfono lee la descripción en voz alta con la voz del sistema. Sin pantalla, sin mirar, sin teclado.</p>
+          <span class="tag">voz español · manos libres</span>
         </div>
       </div>
     </div>
@@ -383,9 +307,9 @@
   <!-- ================= QUÉ HACE ================= -->
   <section id="que-hace">
     <div class="wrap">
-      <div class="kicker">Para usar</div>
+      <div class="kicker">Funciones</div>
       <h2>Lo que Klara hace por ti</h2>
-      <p class="lead">Sin menús complicados ni pantallas llenas de botones: una acción, una respuesta hablada.</p>
+      <p class="lead">Diseñada para personas ciegas o con baja visión.</p>
       <div class="grid g3" style="margin-top:26px">
 
         <div class="card">
@@ -427,31 +351,6 @@
     </div>
   </section>
 
-  <!-- ================= CÓMO FUNCIONA ================= -->
-  <section class="alt" id="como-funciona">
-    <div class="wrap">
-      <div class="kicker">En tres pasos</div>
-      <h2>Cómo funciona</h2>
-      <div class="steps" style="margin-top:34px">
-        <div class="step">
-          <h3>Las gafas miran</h3>
-          <p>Las gafas inteligentes hacen una foto de lo que tienes delante y se la pasan al teléfono por Bluetooth. Tú solo pulsas su botón… o lo pides hablando.</p>
-          <span class="tag">1 toque · o «Klara, mira»</span>
-        </div>
-        <div class="step">
-          <h3>La IA lo describe</h3>
-          <p>Un modelo de visión (en tu teléfono o en la nube si tú lo eliges) escribe una frase corta y clara en español sobre la imagen.</p>
-          <span class="tag">local · o nube opcional</span>
-        </div>
-        <div class="step">
-          <h3>Lo escuchas</h3>
-          <p>El teléfono lee la descripción en voz alta con la voz del sistema. Sin pantalla, sin mirar, sin teclado.</p>
-          <span class="tag">voz español · manos libres</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= IA LOCAL ================= -->
   <section class="local" id="ia-local">
     <div class="wrap">
@@ -465,7 +364,7 @@
         </p>
         <ul class="checks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Tus imágenes no salen del dispositivo</strong> en modo local. Nada se envía a ningún servidor.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Representa el coste 0 € por descripción</strong> y funciona en el bus, en el campo o sin datos.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Sin coste por descripción</strong> y funciona en el bus, en el campo o sin datos.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Al elegir «Local» el modelo <strong>se carga en ese momento</strong> (no en la primera mirada) y la cabecera te dice su estado.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>¿Prefieres la nube?</strong> Es opcional: Nous, OpenRouter, Gemini, OpenAI o cualquier API compatible —con tu clave o con tu propia suscripción—.</span></li>
         </ul>
@@ -541,7 +440,7 @@
   <section id="tecnico">
     <div class="wrap">
       <div class="kicker">Para quien quiera más detalle</div>
-      <h2>Aspectos técnicos</h2>
+      <h2>Instalación y detalles técnicos</h2>
       <div class="tech-grid" style="margin-top:10px">
         <div>
           <h3>Qué hay dentro</h3>
@@ -585,7 +484,7 @@
                                                 ▼
                                   TtsNarrator (es) + UI Compose</code></pre>
 
-          <h3>Compilar e instalar</h3>
+          <h3 id="instalar">Compilar e instalar</h3>
 <pre><code>git clone https://github.com/jpalmae/klara.git
 cd klara
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17
@@ -625,5 +524,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
   </div>
 </footer>
 
+<script src="demo.js"></script>
 </body>
 </html>
