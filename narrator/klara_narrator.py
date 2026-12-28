@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Mentra Narrador: live video from the Mentra glasses + AI narration in Spanish.
+"""Klara Narrador: live video from the glasses (UVC camera) + AI narration in Spanish.
 
-Camera frames come from ffmpeg/avfoundation (Mentra Camera, UVC).
+Camera frames come from ffmpeg/avfoundation (UVC camera, name in NARRATOR_CAMERA).
 Every ~2.8 s the latest frame is sent to a vision LLM via the Nous inference API
 and the resulting Spanish description is pushed to the web UI.
 """
@@ -22,10 +22,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SCRATCH = os.path.dirname(os.path.abspath(__file__))
 FFMPEG = sorted(glob.glob(os.path.expanduser("~/.hermes/tools/ffmpeg-*/ffmpeg")))[-1]
-PORT_FILE = os.path.join(SCRATCH, "mentra_narrator.port")
+PORT_FILE = os.path.join(SCRATCH, "klara_narrator.port")
 AUTH_FILE = os.path.expanduser("~/.hermes/auth.json")
 MODEL = os.environ.get("NARRATOR_MODEL", "google/gemini-3.5-flash-lite")
 CYCLE = float(os.environ.get("NARRATOR_CYCLE", "2.8"))
+# UVC device name of the glasses camera (override with NARRATOR_CAMERA for other models).
+CAMERA_NAME = os.environ.get("NARRATOR_CAMERA", "Mentra Camera")
 
 cond = threading.Condition()
 cam = {"frame": None, "seq": 0, "w": 0, "h": 0, "times": deque(maxlen=120), "started": time.time(), "error": None}
@@ -33,7 +35,7 @@ nar = {"current": None, "history": [], "busy": False, "error": None, "last_laten
        "calls": 0, "changed": 0, "last_change": 0.0}
 watch = {"proc": None, "spawned": 0.0, "restarts": 0}
 children = []
-LOG = open(os.path.join(SCRATCH, "mentra_narrator_ffmpeg.log"), "ab", buffering=0)
+LOG = open(os.path.join(SCRATCH, "klara_narrator_ffmpeg.log"), "ab", buffering=0)
 
 
 def log(msg):
@@ -57,7 +59,7 @@ def find_camera():
             continue
         if in_video:
             m = re.search(r"\[(\d+)\]\s+(.*)$", line)
-            if m and "Mentra Camera" in m.group(2):
+            if m and CAMERA_NAME in m.group(2):
                 return int(m.group(1))
     return None
 
@@ -87,7 +89,7 @@ def reader_loop():
             idx = find_camera()
             if idx is None:
                 with cond:
-                    cam["error"] = "No se encontró 'Mentra Camera' por USB"
+                    cam["error"] = f"No se encontró '{CAMERA_NAME}' por USB"
                     cond.notify_all()
                 time.sleep(2)
                 continue
@@ -385,7 +387,7 @@ HTML = r"""<!doctype html>
 <div class="wrap">
   <header>
     <div>
-      <div class="kicker"><span class="dot"></span> Mentra · narrador en vivo</div>
+      <div class="kicker"><span class="dot"></span> Klara · narrador en vivo</div>
       <h1>Lo que ven tus gafas, contado en tiempo real</h1>
     </div>
     <div class="chips">
@@ -396,14 +398,14 @@ HTML = r"""<!doctype html>
   </header>
   <main>
     <section class="stage">
-      <img id="cam" alt="Vista en vivo de las gafas Mentra" src="/stream">
+      <img id="cam" alt="Vista en vivo de las gafas" src="/stream">
       <div class="hud top">
-        <div class="l"><span class="dot"></span><span class="live">En vivo</span><span class="sep"></span><span class="dim">Mentra Camera · USB</span></div>
+        <div class="l"><span class="dot"></span><span class="live">En vivo</span><span class="sep"></span><span class="dim">Cámara USB</span></div>
         <div class="r"><span class="mono" id="clock" style="font-size:13.5px">--:--:--</span></div>
       </div>
       <div class="hud bottom">
         <div class="l"><span class="dim mono" id="camMeta">—</span></div>
-        <div class="r"><span class="dim">Klara · Mentra Live</span></div>
+        <div class="r"><span class="dim">Klara · guía por voz</span></div>
       </div>
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
       <div class="cover" id="cover"><div class="spinner"></div><div id="coverText">Conectando cámara…</div></div>
@@ -418,7 +420,7 @@ HTML = r"""<!doctype html>
     </aside>
   </main>
   <footer>
-    <span>Cámara: Mentra Camera (USB) · <span id="footCam">—</span></span>
+    <span>Cámara USB · <span id="footCam">—</span></span>
     <span>Modelo: <span id="footModel">—</span></span>
     <span>Latencia: <span id="footLat">—</span></span>
   </footer>

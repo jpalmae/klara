@@ -287,7 +287,7 @@ private fun ConnectCard(controller: GuideController, state: GuideState) {
             .background(Card, RoundedCornerShape(22.dp))
             .padding(16.dp),
     ) {
-        Text("Conecta tus gafas Mentra Live", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+        Text("Conecta tus gafas", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(4.dp))
         Text("Enciéndelas y acerca el teléfono.", color = Muted, fontSize = 14.sp)
         Spacer(Modifier.height(10.dp))
@@ -323,7 +323,7 @@ private fun ConnectCard(controller: GuideController, state: GuideState) {
         }
         if (state.scanning) {
             Spacer(Modifier.height(8.dp))
-            Text("Buscando gafas Mentra Live por Bluetooth…", color = Muted, fontSize = 13.sp)
+            Text("Buscando gafas por Bluetooth…", color = Muted, fontSize = 13.sp)
         }
     }
 }

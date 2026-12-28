@@ -1,6 +1,6 @@
-# Mentra Narrador (escritorio)
+# Klara Narrador (escritorio)
 
-App local que muestra el video en vivo de las gafas Mentra (por USB) y lo va
+App local que muestra el video en vivo de la cámara USB de las gafas y lo va
 describiendo en tiempo real con un modelo de visión (español). Es el hermano
 "escritorio" de la app Android de este repositorio.
 
@@ -8,23 +8,25 @@ describiendo en tiempo real con un modelo de visión (español). Es el hermano
 
 ```sh
 cd narrator
-python3 mentra_narrator.py
+python3 klara_narrator.py
 ```
 
-- Lee la cámara UVC "Mentra Camera" con `ffmpeg` (avfoundation) a 12 fps.
+- Lee la cámara UVC de las gafas con `ffmpeg` (avfoundation) a 12 fps. El nombre
+  del dispositivo se busca por `NARRATOR_CAMERA` (por defecto `Mentra Camera`,
+  el nombre UVC de las Mentra Live; cámbialo para otras cámaras).
 - Cada ~2.8 s manda el último frame (512 px de ancho) al modelo
   `google/gemini-3.5-flash-lite` vía la Inference API de Nous
   (token OAuth de `~/.hermes/auth.json`, de Hermes Agent; si usas otra cuenta,
   ajusta `AUTH_FILE` y el proveedor en el script).
 - Sirve la UI en `http://127.0.0.1:8787/` (puerto fijo; `NARRATOR_PORT` lo
   cambia; si está ocupado cae a un puerto libre y lo escribe en
-  `mentra_narrator.port`).
+  `klara_narrator.port`).
 
-Variables opcionales: `NARRATOR_MODEL`, `NARRATOR_CYCLE` (segundos).
+Variables opcionales: `NARRATOR_MODEL`, `NARRATOR_CYCLE` (segundos), `NARRATOR_CAMERA`.
 
 Requisitos: macOS con `ffmpeg` (por defecto busca en `~/.hermes/tools/ffmpeg-*/ffmpeg`;
-ajusta `FFMPEG` a tu ruta si hace falta), gafas Mentra Live conectadas por USB
-(aparecen como cámara UVC "Mentra Camera") y Python 3 (solo biblioteca estándar).
+ajusta `FFMPEG` a tu ruta si hace falta), gafas conectadas por USB
+(aparecen como cámara UVC) y Python 3 (solo biblioteca estándar).
 
 ## Endpoints
 

@@ -1,6 +1,6 @@
-# Klara — guía por voz para gafas Mentra Live
+# Klara — guía por voz para gafas inteligentes
 
-App Android nativa que convierte las gafas **Mentra Live** en un guía por voz para personas no
+App Android nativa que convierte unas gafas inteligentes en un guía por voz para personas no
 videntes: las gafas toman una foto, un modelo de visión la describe en español y el teléfono la
 lee en voz alta. Funciona con modelos en la nube (con clave API o con tu propia suscripción) o
 totalmente sin internet con un modelo local en el teléfono.
@@ -11,8 +11,9 @@ Incluye además un [narrador de escritorio](narrator/) que describe en vivo la c
 
 ## Qué hace (v0.3)
 
-- **Conexión directa a Mentra Live por Bluetooth** con el SDK oficial
-  (`com.mentraglass:bluetooth-sdk:3.5.0`): buscar, conectar y reconectar a la última usada.
+- **Conexión directa por Bluetooth** con el SDK oficial de las gafas
+  (`com.mentraglass:bluetooth-sdk:3.5.0`; hoy soporta el modelo Mentra Live y la capa de gafas está
+  aislada para añadir más fabricantes): buscar, conectar y reconectar sola a la última usada.
 - **Describir bajo demanda**: botón gigante en pantalla *¿QUÉ HAY DELANTE?* o el **botón de las
   gafas** (evento `onButtonPress`), con vibración al disparar.
 - **Modo continuo**: describe cada N segundos (2–12 s), en silencio si la escena no cambió.
@@ -36,8 +37,8 @@ Incluye además un [narrador de escritorio](narrator/) que describe en vivo la c
     *Cambiar archivo* / *Borrar modelo*; GPU o CPU.
 - **Accesibilidad**: alto contraste, tipografías grandes, botones ≥ 52–112 dp, descripción
   anunciada como *live region* para TalkBack, historial de las últimas descripciones.
-- **Privacidad**: en modo local nada sale del teléfono; la analítica del SDK de Mentra está
-  desactivada en el manifest.
+- **Privacidad**: en modo local nada sale del teléfono; la analítica del SDK está desactivada
+  en el manifest.
 
 ### Capturas
 
@@ -79,7 +80,7 @@ Manual de marca de KLARA (alto contraste, WCAG AAA sobre Azul Noche):
 ## Arquitectura
 
 ```
-Mentra Live ──BLE──► MentraBluetoothSdk ──uploadPhoto()──► Foto (multipart) ──► PhotoReceiver (HTTP local)
+Gafas ──BLE──► SDK Bluetooth ──uploadPhoto()──► Foto (multipart) ──► PhotoReceiver (HTTP local)
                                                                                      │
                                                           ┌──────────────────────────┘
                                                           ▼
@@ -101,14 +102,14 @@ Mentra Live ──BLE──► MentraBluetoothSdk ──uploadPhoto()──► F
 - `Vlm.kt` — `CloudVlmEngine`, `LocalVlmEngine` (LiteRT-LM), prompt de sistema y similitud.
 - `CodexVlmEngine.kt` — motor para la suscripción de ChatGPT (Responses API del backend Codex).
 - `Auth.kt` — inicio de sesión por código de dispositivo para Nous Portal y OpenAI Codex.
-- `VoiceCommands.kt` — comandos de voz («mentra mira» / «mentra para») con `SpeechRecognizer`.
+- `VoiceCommands.kt` — comandos de voz («Klara, mira» / «Klara, continuo» / «Klara, para») con `SpeechRecognizer`.
 - `TtsNarrator.kt` — TextToSpeech español (voces, velocidad, avisos de habla).
 - `GuideUi.kt` — pantalla principal y ajustes (Jetpack Compose, sin navegación externa).
 - `Prefs.kt` / `Providers.kt` — preferencias, proveedores predefinidos y tokens.
 
 ## Probado en
 
-- **Pixel 10 Pro (Android 17) con gafas Mentra Live reales**: conexión BLE, captura por
+- **Pixel 10 Pro (Android 17) con gafas Mentra Live**: conexión BLE, captura por
   `uploadPhoto` + receptor HTTP local, descripción en la nube (1,7–3,3 s por respuesta), modo
   continuo describiendo la casa mientras se camina, motor local on-device, selector de acento,
   comandos de voz y sesión Nous por suscripción (descripción en ~7 s sin clave API).
@@ -173,7 +174,7 @@ restauran las opciones de la última vez (motor, proveedor, voz y modo continuo)
 - **Modo continuo**: «Klara, continuo», «Klara, modo continuo», «Klara, mira siempre»,
   «empieza a mirar», «Klara, activa» — lo enciende (si ya está, describe al momento).
 - **Desactivar**: «Klara, para» / «Klara, parar» («clara para/parar»), «Klara, detente», «Klara, pausa»,
-  «Klara, basta», «detente», «deja de mirar», «para de mirar» (y variantes «mentra …»).
+  «Klara, basta», «detente», «deja de mirar», «para de mirar».
 - **Ayuda**: «Klara, ayuda» (o «Klara, comandos») — lee en voz alta la lista de comandos.
 
 ## Notas y limitaciones conocidas

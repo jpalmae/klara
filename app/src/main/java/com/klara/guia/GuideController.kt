@@ -61,7 +61,7 @@ data class DownloadState(
 
 data class GuideState(
     val connected: Boolean = false,
-    val deviceName: String = "Mentra Live",
+    val deviceName: String = "Gafas",
     val battery: Int? = null,
     val scanning: Boolean = false,
     val devices: List<Device> = emptyList(),
@@ -96,12 +96,12 @@ class GuideController(context: Context) {
             val was = _state.value.connected
             val now = glasses.connected
             val info = glasses as? GlassesRuntimeState.Connected
-            val name = info?.device?.bluetoothName?.takeIf { it.isNotBlank() } ?: "Mentra Live"
+            val name = info?.device?.bluetoothName?.takeIf { it.isNotBlank() } ?: "Gafas"
             val battery = info?.battery?.level
             _state.update {
                 it.copy(
                     connected = now,
-                    deviceName = name.ifBlank { "Mentra Live" },
+                    deviceName = name.ifBlank { "Gafas" },
                     battery = battery,
                     error = if (now) null else it.error,
                 )
