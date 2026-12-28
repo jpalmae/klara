@@ -44,9 +44,11 @@ class VoiceCommands(
         "mentra mira", "menta mira",
     )
     private val deactivatePhrases = listOf(
-        "klara para", "clara para", "klara detente", "clara detente", "klara pausa", "clara pausa",
+        "klara para", "clara para", "klara parar", "clara parar",
+        "klara detente", "clara detente", "klara pausa", "clara pausa",
         "klara basta", "clara basta",
-        "mentra para", "menta para", "mentra detente", "mentra pausa", "mentra basta",
+        "mentra para", "menta para", "mentra parar", "menta parar",
+        "mentra detente", "mentra pausa", "mentra basta",
         "detente", "deja de mirar", "para de mirar", "no mires mas",
     )
     private val helpPhrases = listOf(

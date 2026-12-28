@@ -172,8 +172,8 @@ restauran las opciones de la última vez (motor, proveedor, voz y modo continuo)
   «descríbeme», «descríbelo» — describe una vez, sin activar el modo continuo.
 - **Modo continuo**: «Klara, continuo», «Klara, modo continuo», «Klara, mira siempre»,
   «empieza a mirar», «Klara, activa» — lo enciende (si ya está, describe al momento).
-- **Desactivar**: «Klara, para» («clara para»), «Klara, detente», «Klara, pausa», «Klara, basta»,
-  «detente», «deja de mirar», «para de mirar» (y variantes «mentra …»).
+- **Desactivar**: «Klara, para» / «Klara, parar» («clara para/parar»), «Klara, detente», «Klara, pausa»,
+  «Klara, basta», «detente», «deja de mirar», «para de mirar» (y variantes «mentra …»).
 - **Ayuda**: «Klara, ayuda» (o «Klara, comandos») — lee en voz alta la lista de comandos.
 
 ## Notas y limitaciones conocidas
