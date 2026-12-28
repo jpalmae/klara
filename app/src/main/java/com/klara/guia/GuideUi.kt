@@ -121,7 +121,7 @@ private fun MainScreen(controller: GuideController, state: GuideState, onOpenSet
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
-                painter = painterResource(R.drawable.ic_logo_isotipo),
+                painter = painterResource(R.drawable.ic_logo_klara),
                 contentDescription = null,
                 modifier = Modifier.height(42.dp),
             )

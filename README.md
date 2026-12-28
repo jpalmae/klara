@@ -65,8 +65,8 @@ Manual de marca de KLARA (alto contraste, WCAG AAA sobre Azul Noche):
 - Icono: arte oficial de KLARA (K blanca + gafas con retícula cyan en el lente derecho + tres ondas)
   como capas adaptativas en `app/src/main/res/mipmap-*/ic_launcher_foreground.png` con fondo
   `#1D4ED8`, más `ic_launcher.png` / `ic_launcher_round.png` clásicos.
-- Logotipo en la cabecera de la app: `app/src/main/res/drawable/ic_logo_isotipo.xml` (versión
-  clara para fondo oscuro).
+- Logotipo en la cabecera de la app: `app/src/main/res/drawable-*/ic_logo_klara.png`, derivado del
+  logotipo oficial (K+gafas en blanco y ondas/retícula en cyan, versión para fondo oscuro).
 - El narrador web (`narrator/`) usa la misma paleta.
 
 ## Estructura del repositorio
