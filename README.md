@@ -5,6 +5,8 @@ videntes: las gafas toman una foto, un modelo de visión la describe en español
 lee en voz alta. Funciona con modelos en la nube (con clave API o con tu propia suscripción) o
 totalmente sin internet con un modelo local en el teléfono.
 
+🌐 **Web del proyecto:** <https://jpalmae.github.io/klara/>
+
 Incluye además un [narrador de escritorio](narrator/) que describe en vivo la cámara USB de las gafas.
 
 ![Pantalla principal](docs/screenshots/main.png)
