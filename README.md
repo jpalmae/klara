@@ -199,4 +199,4 @@ restauran las opciones de la última vez (motor, proveedor, voz y modo continuo)
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) © 2026 Jorge Palma. La sección 2 excluye a Anthropic, sus afiliadas y las demás partes allí definidas. Si redistribuyes el proyecto o una obra derivada, debes conservar esa exclusión.
