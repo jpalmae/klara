@@ -1,15 +1,20 @@
-# Klara — guía por voz para gafas inteligentes
+[![Klara — Tu entorno, en palabras. Una bicicleta con flores junto a una cafetería. Abrir la demostración.](docs/assets/portada.png)](https://jpalmae.github.io/klara/)
 
-App Android nativa que convierte unas gafas inteligentes en un guía por voz para personas no
-videntes: las gafas toman una foto, un modelo de visión la describe en español y el teléfono la
-lee en voz alta. Funciona con modelos en la nube (con clave API o con tu propia suscripción) o
-totalmente sin internet con un modelo local en el teléfono.
+# Klara · Guía por voz para personas ciegas o con baja visión
 
-🌐 **Web del proyecto:** <https://jpalmae.github.io/klara/>
+Di **«Klara, mira»** y escucha lo que tienes delante. Tus gafas Mentra Live toman una foto y tu teléfono Android describe la escena en español.
 
-Incluye además un [narrador de escritorio](narrator/) que describe en vivo la cámara USB de las gafas.
+**[Escuchar el ejemplo en la web](https://jpalmae.github.io/klara/)** · [Cómo instalar](#compilar-e-instalar) · [Capturas](#capturas) · [Narrador de escritorio](narrator/)
 
-![Pantalla principal](docs/screenshots/main.png)
+> «A tu derecha hay una bicicleta turquesa con flores amarillas en la canasta. A la izquierda, hay mesas bajo unas sombrillas.»
+
+- **Manos libres.** Di «Klara, continuo» para escuchar los cambios de la escena y «Klara, para» para detener la narración.
+- **Sin internet.** Descarga el modelo local una vez y procesa las fotos en el teléfono. También puedes elegir un proveedor en la nube.
+- **A tu ritmo.** Ajusta la velocidad y el acento de la voz o revisa las descripciones con TalkBack.
+
+Necesitas **Android 9 o superior** y unas **gafas Mentra Live** para usar la app. La demostración web se puede escuchar sin gafas.
+
+---
 
 ## Qué hace (v0.3)
 
