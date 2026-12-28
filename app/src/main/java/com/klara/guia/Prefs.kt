@@ -102,6 +102,19 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("continuous", false)
         set(v) = sp.edit().putBoolean("continuous", v).apply()
 
+    /** Last paired glasses (record persisted so connectDefault() works after a restart). */
+    var lastDeviceModel: String
+        get() = sp.getString("last_device_model", "") ?: ""
+        set(v) = sp.edit().putString("last_device_model", v).apply()
+
+    var lastDeviceName: String
+        get() = sp.getString("last_device_name", "") ?: ""
+        set(v) = sp.edit().putString("last_device_name", v).apply()
+
+    var lastDeviceAddress: String
+        get() = sp.getString("last_device_address", "") ?: ""
+        set(v) = sp.edit().putString("last_device_address", v).apply()
+
     fun defaultModelPath(context: Context): String = File(context.filesDir, "models/$MODEL_FILENAME").path
 
     companion object {

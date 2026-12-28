@@ -112,6 +112,10 @@ class GuideController(context: Context) {
         override fun onButtonPress(event: ButtonPressEvent) {
             scope.launch { runDescribe("botón de las gafas") }
         }
+
+        override fun onDefaultDeviceChanged(device: Device?) {
+            if (device != null) saveLastDevice(device)
+        }
     }
 
     private val sdk: MentraBluetoothSdk = MentraBluetoothSdk.create(app, callback)
@@ -222,15 +226,37 @@ class GuideController(context: Context) {
     fun connect(device: Device) {
         try {
             sdk.connect(device)
+            saveLastDevice(device)
             _state.update { it.copy(devices = emptyList(), scanning = false) }
         } catch (e: Exception) {
             _state.update { it.copy(error = "No se pudo conectar: ${e.message}") }
         }
     }
 
+    /**
+     * Reconnects to the last glasses. The SDK forgets its default device across restarts,
+     * so the saved record is restored with setDefaultDevice() first.
+     */
     fun connectSaved() {
         try {
+            val model = prefs.lastDeviceModel
+            val name = prefs.lastDeviceName
+            if (model.isNotBlank() && name.isNotBlank()) {
+                val address = prefs.lastDeviceAddress.takeIf { it.isNotBlank() }
+                sdk.setDefaultDevice(
+                    Device(model = DeviceModel.fromDeviceType(model), name = name, address = address)
+                )
+            }
             sdk.connectDefault()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun saveLastDevice(device: Device) {
+        try {
+            prefs.lastDeviceModel = device.model.deviceType
+            prefs.lastDeviceName = device.name
+            prefs.lastDeviceAddress = device.address.orEmpty()
         } catch (_: Exception) {
         }
     }
